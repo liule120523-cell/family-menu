@@ -69,7 +69,6 @@ body {
 .dish-info { flex: 1; min-width: 0; }
 .dish-name { font-size: 16px; font-weight: 600; }
 .dish-desc { font-size: 13px; color: #888; margin-top: 3px; }
-.dish-price { font-size: 15px; color: #e8590c; font-weight: 600; margin-top: 3px; }
 
 /* 数量加减 */
 .stepper { display: flex; align-items: center; gap: 8px; }
@@ -141,7 +140,6 @@ body {
 }
 .cart-row .name { font-size: 15px; }
 .empty-tip { color: #999; text-align: center; padding: 24px 0; }
-.cart-total { text-align: right; font-size: 16px; font-weight: 600; padding-top: 10px; }
 
 .modal label {
   display: block;
@@ -244,7 +242,6 @@ body {
 .order-item { font-size: 15px; padding: 3px 0; }
 .order-item span { color: #e8590c; font-weight: 600; }
 .order-note { font-size: 13px; color: #888; margin-top: 6px; }
-.order-total { font-size: 15px; font-weight: 600; margin-top: 6px; text-align: right; }
 .status-btn {
   width: 100%;
   margin-top: 10px;

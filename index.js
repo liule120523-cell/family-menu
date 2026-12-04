@@ -7,12 +7,6 @@ let dishes = [];        // 从数据库读到的全部菜品
 let cart = {};          // 已点列表：菜品编号 -> 数量
 let currentCat = '全部'; // 当前选中的分类
 
-// 价格显示：整数不带小数，有角分才显示两位
-function fmtPrice(n) {
-  const v = Number(n) || 0;
-  return '¥' + (Number.isInteger(v) ? v : v.toFixed(2));
-}
-
 // ---------- 1. 从数据库读菜单 ----------
 async function loadDishes() {
   const { data, error } = await supabaseClient
@@ -58,7 +52,6 @@ function renderDishes() {
         <div class="dish-info">
           <div class="dish-name">${escapeHtml(d.name)}</div>
           <div class="dish-desc">${escapeHtml(d.description || '')}</div>
-          <div class="dish-price">${fmtPrice(d.price)}</div>
         </div>
         <div class="stepper">${stepper}</div>
       </div>`;
@@ -81,20 +74,11 @@ function cartTotal() {
   return Object.values(cart).reduce((sum, n) => sum + n, 0);
 }
 
-// 已点总价
-function cartTotalPrice() {
-  return Object.entries(cart).reduce((sum, [id, qty]) => {
-    const d = dishes.find(x => x.id === id);
-    return sum + (d ? Number(d.price) || 0 : 0) * qty;
-  }, 0);
-}
-
-// 底部栏：显示已点数量和总价
+// 底部栏：显示已点数量
 function renderBottomBar() {
   const total = cartTotal();
   document.getElementById('bottombar').style.display = total ? 'flex' : 'none';
-  document.getElementById('cartCount').textContent =
-    `已点 ${total} 道 · ${fmtPrice(cartTotalPrice())}`;
+  document.getElementById('cartCount').textContent = `已点 ${total} 道`;
 }
 
 // ---------- 4. 已点列表弹窗 ----------
@@ -108,11 +92,9 @@ function closeCart() {
 
 function renderCart() {
   const box = document.getElementById('cartItems');
-  const totalBox = document.getElementById('cartTotal');
   const entries = Object.entries(cart);
   if (!entries.length) {
     box.innerHTML = '<p class="empty-tip">还没点菜，去菜单里点 "+" 吧</p>';
-    totalBox.textContent = '';
     return;
   }
   box.innerHTML = entries.map(([id, qty]) => {
@@ -120,7 +102,7 @@ function renderCart() {
     if (!d) return '';
     return `
       <div class="cart-row">
-        <span class="name">${escapeHtml(d.name)} <span style="color:#e8590c">${fmtPrice(d.price)}</span></span>
+        <span class="name">${escapeHtml(d.name)}</span>
         <div class="stepper">
           <button onclick="changeQty('${id}', -1)">−</button>
           <span>${qty}</span>
@@ -128,7 +110,6 @@ function renderCart() {
         </div>
       </div>`;
   }).join('');
-  totalBox.textContent = `合计 ${fmtPrice(cartTotalPrice())}`;
 }
 
 // ---------- 5. 提交订单 ----------
@@ -145,12 +126,12 @@ async function submitOrder() {
 
   const items = Object.entries(cart).map(([id, qty]) => {
     const d = dishes.find(x => x.id === id);
-    return { name: d ? d.name : '未知菜品', qty, price: d ? Number(d.price) || 0 : 0 };
+    return { name: d ? d.name : '未知菜品', qty };
   });
 
   const { error } = await supabaseClient
     .from('orders')
-    .insert({ customer_name: name, note, items, total: cartTotalPrice() });
+    .insert({ customer_name: name, note, items });
 
   btn.disabled = false;
   btn.textContent = '提交订单';
