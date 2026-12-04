@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家里点菜</title>
+<link rel="stylesheet" href="style.css">
+<!-- 引入 Supabase 官方工具库（通过 CDN，就是从网上直接加载） -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>🍳 家里点菜</h1>
+  <p>想吃什么点什么，点好提交就行</p>
+</header>
+
+<!-- 分类标签 -->
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-cat="全部">全部</button>
+  <button class="tab" data-cat="热菜">热菜</button>
+  <button class="tab" data-cat="凉菜">凉菜</button>
+  <button class="tab" data-cat="汤">汤</button>
+  <button class="tab" data-cat="主食">主食</button>
+</nav>
+
+<!-- 菜品列表（由 index.js 填充） -->
+<main id="dishList" class="dish-list">
+  <p class="loading">菜单加载中…</p>
+</main>
+
+<!-- 底部已点栏 -->
+<footer class="bottombar" id="bottombar" style="display:none">
+  <span id="cartCount">已点 0 道</span>
+  <button id="viewCartBtn">查看已点</button>
+</footer>
+
+<!-- 已点列表弹窗 -->
+<div class="modal-mask" id="cartModal" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>已点的菜</h2>
+      <button class="close-btn" id="closeCartBtn">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <label>你的称呼
+      <input id="customerName" type="text" placeholder="比如：小明、妈">
+    </label>
+    <label>备注
+      <input id="orderNote" type="text" placeholder="比如：少辣、不要香菜">
+    </label>
+    <button class="submit-btn" id="submitBtn">提交订单</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" style="display:none"></div>
+
+<script src="config.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

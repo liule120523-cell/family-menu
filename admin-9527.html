@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理页 · 家里点菜</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<!-- 登录界面（没登录时只看到这个） -->
+<div id="loginView" class="login-box">
+  <h1>🔐 管理员登录</h1>
+  <label>邮箱
+    <input id="loginEmail" type="email" placeholder="你的邮箱">
+  </label>
+  <label>密码
+    <input id="loginPassword" type="password" placeholder="你的密码">
+  </label>
+  <button class="submit-btn" id="loginBtn">登录</button>
+  <p class="login-tip">只有家里管事的人能进，客人请用点菜页</p>
+</div>
+
+<!-- 管理界面（登录后才显示） -->
+<div id="adminView" style="display:none">
+  <header class="topbar admin-topbar">
+    <h1>🧑‍🍳 后厨管理</h1>
+    <button id="logoutBtn" class="logout-btn">退出登录</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" id="tabOrders">订单</button>
+    <button class="tab" id="tabDishes">菜品管理</button>
+  </nav>
+
+  <!-- 订单区 -->
+  <main id="ordersSection" class="admin-main">
+    <p class="loading" id="ordersLoading">订单加载中…</p>
+    <div id="orderList"></div>
+  </main>
+
+  <!-- 菜品管理区 -->
+  <main id="dishesSection" class="admin-main" style="display:none">
+    <button class="submit-btn add-dish-btn" id="addDishBtn">＋ 新增菜品</button>
+    <div id="dishManageList"></div>
+  </main>
+</div>
+
+<!-- 菜品编辑弹窗 -->
+<div class="modal-mask" id="dishModal" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="dishModalTitle">新增菜品</h2>
+      <button class="close-btn" id="closeDishBtn">✕</button>
+    </div>
+    <label>菜名
+      <input id="dishName" type="text" placeholder="比如：回锅肉">
+    </label>
+    <label>分类
+      <select id="dishCategory">
+        <option>热菜</option>
+        <option>凉菜</option>
+        <option>汤</option>
+        <option>主食</option>
+      </select>
+    </label>
+    <label>简介
+      <input id="dishDesc" type="text" placeholder="一句话介绍，比如：下饭神器">
+    </label>
+    <label>照片（从相册或电脑选一张）
+      <input id="dishPhoto" type="file" accept="image/*">
+    </label>
+    <img id="dishPhotoPreview" class="photo-preview" style="display:none">
+    <button class="submit-btn" id="saveDishBtn">保存</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" style="display:none"></div>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

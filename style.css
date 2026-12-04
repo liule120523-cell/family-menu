@@ -1,0 +1,276 @@
+/* ============================================
+   style.css —— 两个页面共用的样式
+   以手机屏幕为准设计
+   ============================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #fff7ee;
+  color: #333;
+  padding-bottom: 80px;
+}
+
+/* ---------- 顶部 ---------- */
+.topbar {
+  background: #e8590c;
+  color: #fff;
+  padding: 18px 16px 14px;
+  text-align: center;
+}
+.topbar h1 { font-size: 22px; }
+.topbar p { font-size: 13px; opacity: .85; margin-top: 4px; }
+
+/* ---------- 分类标签 ---------- */
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 4px;
+  overflow-x: auto;
+}
+.tab {
+  border: 1px solid #e8590c;
+  background: #fff;
+  color: #e8590c;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tab.active { background: #e8590c; color: #fff; }
+
+/* ---------- 菜品列表 ---------- */
+.dish-list { padding: 12px 16px; }
+.loading { text-align: center; color: #999; padding: 40px 0; }
+
+.dish-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+.dish-img {
+  width: 72px; height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.dish-img.placeholder {
+  background: #ffe8cc;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.dish-info { flex: 1; min-width: 0; }
+.dish-name { font-size: 16px; font-weight: 600; }
+.dish-desc { font-size: 13px; color: #888; margin-top: 3px; }
+
+/* 数量加减 */
+.stepper { display: flex; align-items: center; gap: 8px; }
+.stepper button {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid #e8590c;
+  background: #fff;
+  color: #e8590c;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.stepper .add-btn { background: #e8590c; color: #fff; }
+.stepper span { min-width: 18px; text-align: center; font-size: 15px; }
+
+/* ---------- 底部已点栏 ---------- */
+.bottombar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: #333;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  font-size: 15px;
+}
+.bottombar button {
+  background: #e8590c;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 22px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ---------- 弹窗 ---------- */
+.modal-mask {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex; align-items: flex-end; justify-content: center;
+  z-index: 10;
+}
+.modal {
+  background: #fff;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 16px 16px 0 0;
+  padding: 18px 16px 22px;
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.modal-head h2 { font-size: 18px; }
+.close-btn {
+  border: none; background: none;
+  font-size: 18px; color: #999; cursor: pointer;
+}
+
+.cart-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+.cart-row .name { font-size: 15px; }
+.empty-tip { color: #999; text-align: center; padding: 24px 0; }
+
+.modal label {
+  display: block;
+  font-size: 14px;
+  color: #555;
+  margin-top: 14px;
+}
+.modal input, .modal select, .modal textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 18px;
+  background: #e8590c;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.submit-btn:disabled { background: #ccc; }
+
+/* ---------- 提示气泡 ---------- */
+.toast {
+  position: fixed;
+  left: 50%; bottom: 90px;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.8);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+/* ============================================
+   管理页专用样式
+   ============================================ */
+
+/* 登录框 */
+.login-box {
+  max-width: 360px;
+  margin: 60px auto 0;
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 22px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+.login-box h1 { font-size: 20px; text-align: center; margin-bottom: 18px; }
+.login-box label { display: block; font-size: 14px; color: #555; margin-top: 14px; }
+.login-box input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.login-tip { text-align: center; color: #aaa; font-size: 12px; margin-top: 14px; }
+
+/* 管理页顶栏 */
+.admin-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  text-align: left;
+}
+.logout-btn {
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.admin-main { padding: 12px 16px; }
+
+/* 订单卡片 */
+.order-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+.order-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.order-who { font-size: 16px; font-weight: 600; }
+.order-time { font-size: 12px; color: #999; }
+.order-item { font-size: 15px; padding: 3px 0; }
+.order-item span { color: #e8590c; font-weight: 600; }
+.order-note { font-size: 13px; color: #888; margin-top: 6px; }
+.status-btn {
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 0;
+  font-size: 14px;
+  cursor: pointer;
+  background: #fff3e0;
+  color: #e8590c;
+}
+.status-btn.done { background: #e6f4ea; color: #2e7d32; }
+
+/* 菜品管理 */
+.add-dish-btn { margin-bottom: 14px; }
+.manage-btns { display: flex; flex-direction: column; gap: 8px; }
+.mini-btn {
+  border: 1px solid #e8590c;
+  background: #fff;
+  color: #e8590c;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.mini-btn.danger { border-color: #d32f2f; color: #d32f2f; }
+.photo-preview {
+  width: 120px; height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 10px;
+}
