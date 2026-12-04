@@ -6,6 +6,12 @@
 let editingDishId = null;   // 正在编辑的菜品编号（null 表示新增）
 let editingImageUrl = '';   // 正在编辑的菜品原有照片链接
 
+// 价格显示：整数不带小数，有角分才显示两位
+function fmtPrice(n) {
+  const v = Number(n) || 0;
+  return '¥' + (Number.isInteger(v) ? v : v.toFixed(2));
+}
+
 // ---------- 登录状态检查 ----------
 async function checkLogin() {
   const { data } = await supabaseClient.auth.getSession();
@@ -76,7 +82,7 @@ async function loadOrders() {
   list.innerHTML = data.map(o => {
     const time = new Date(o.created_at).toLocaleString('zh-CN', { hour12: false });
     const items = (o.items || []).map(it =>
-      `<div class="order-item">${escapeHtml(it.name)} <span>×${it.qty}</span></div>`
+      `<div class="order-item">${escapeHtml(it.name)} <span>×${it.qty}</span>${it.price ? ` <span style="color:#999">${fmtPrice(it.price)}</span>` : ''}</div>`
     ).join('');
     const done = o.status === '已完成';
     return `
@@ -87,6 +93,7 @@ async function loadOrders() {
         </div>
         ${items}
         ${o.note ? `<div class="order-note">备注：${escapeHtml(o.note)}</div>` : ''}
+        ${Number(o.total) > 0 ? `<div class="order-total">合计 ${fmtPrice(o.total)}</div>` : ''}
         <button class="status-btn ${done ? 'done' : ''}"
           onclick="toggleStatus('${o.id}', '${o.status}')">
           ${done ? '✅ 已完成（点我改回待处理）' : '⏳ 待处理（点我标已完成）'}
@@ -140,6 +147,7 @@ async function loadDishManage() {
       <div class="dish-info">
         <div class="dish-name">${escapeHtml(d.name)}</div>
         <div class="dish-desc">${escapeHtml(d.category)}${d.description ? ' · ' + escapeHtml(d.description) : ''}</div>
+        <div class="dish-price">${fmtPrice(d.price)}</div>
       </div>
       <div class="manage-btns">
         <button class="mini-btn" onclick='openDishModal(${JSON.stringify(d)})'>编辑</button>
@@ -156,6 +164,7 @@ function openDishModal(dish) {
   document.getElementById('dishName').value = dish ? dish.name : '';
   document.getElementById('dishCategory').value = dish ? dish.category : '热菜';
   document.getElementById('dishDesc').value = dish ? (dish.description || '') : '';
+  document.getElementById('dishPrice').value = dish ? (dish.price ?? '') : '';
   document.getElementById('dishPhoto').value = '';
 
   const preview = document.getElementById('dishPhotoPreview');
@@ -187,6 +196,7 @@ async function saveDish() {
   const name = document.getElementById('dishName').value.trim();
   const category = document.getElementById('dishCategory').value;
   const description = document.getElementById('dishDesc').value.trim();
+  const price = Number(document.getElementById('dishPrice').value) || 0;
   const photoFile = document.getElementById('dishPhoto').files[0];
 
   if (!name) { showToast('菜名不能为空'); return; }
@@ -212,7 +222,7 @@ async function saveDish() {
     imageUrl = supabaseClient.storage.from('dish-images').getPublicUrl(path).data.publicUrl;
   }
 
-  const payload = { name, category, description, image_url: imageUrl };
+  const payload = { name, category, description, price, image_url: imageUrl };
   let error;
   if (editingDishId) {
     ({ error } = await supabaseClient.from('dishes').update(payload).eq('id', editingDishId));

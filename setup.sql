@@ -79,3 +79,21 @@ insert into public.dishes (name, category, description) values
 ('清炒时蔬', '热菜', ''),
 ('紫菜蛋花汤', '汤', ''),
 ('可乐鸡翅', '热菜', '');
+
+-- 10. 价格字段（2026-12-04 追加）：菜品加价格，订单加总价
+alter table public.dishes add column if not exists price numeric(10,2) not null default 0;
+alter table public.orders add column if not exists total numeric(10,2) not null default 0;
+
+-- 给12道预置菜填参考价（之后在管理页改）
+update public.dishes set price = 12 where name = '西红柿炒鸡蛋';
+update public.dishes set price = 28 where name = '红烧肉';
+update public.dishes set price = 18 where name = '青椒肉丝';
+update public.dishes set price = 14 where name = '麻婆豆腐';
+update public.dishes set price = 20 where name = '宫保鸡丁';
+update public.dishes set price = 18 where name = '鱼香肉丝';
+update public.dishes set price = 14 where name = '地三鲜';
+update public.dishes set price = 10 where name = '酸辣土豆丝';
+update public.dishes set price = 26 where name = '糖醋排骨';
+update public.dishes set price = 10 where name = '清炒时蔬';
+update public.dishes set price = 8 where name = '紫菜蛋花汤';
+update public.dishes set price = 22 where name = '可乐鸡翅';
